@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gap vs Margin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Gap vs Margin - Exemplo Interativo</h1>
+        <p class="subtitle">Entenda a diferença prática entre essas duas propriedades</p>
+        
+        <div class="explanation">
+            <div class="concept">
+                <h3>📏 Gap</h3>
+                <p><strong>Espaço ENTRE os elementos</strong> em layouts flex ou grid</p>
+                <ul>
+                    <li>Controla apenas o espaço entre os itens</li>
+                    <li>Não afeta o espaço externo do container</li>
+                    <li>Mais simples e sem colapsar</li>
+                </ul>
+            </div>
+            
+            <div class="concept">
+                <h3>📐 Margin</h3>
+                <p><strong>Espaço AO REDOR</strong> de cada elemento individualmente</p>
+                <ul>
+                    <li>Controla espaço externo de cada item</li>
+                    <li>Pode colapsar com outras margins</li>
+                    <li>Mais controle individual</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <h3>Selecione o Método:</h3>
+                <div class="method-buttons">
+                    <button id="method-gap" class="method-btn active">Usar Gap</button>
+                    <button id="method-margin" class="method-btn">Usar Margin</button>
+                    <button id="method-both" class="method-btn">Usar Ambos</button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <h3>Controle o Espaçamento:</h3>
+                <div class="slider-container">
+                    <label for="spacing">Tamanho do Espaço: <span id="spacing-value">20px</span></label>
+                    <input type="range" id="spacing" min="0" max="50" value="20">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>Layout:</h3>
+                <div class="layout-buttons">
+                    <button id="layout-flex" class="layout-btn active">Flexbox</button>
+                    <button id="layout-grid" class="layout-btn">CSS Grid</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-area">
+            <div class="demo-container">
+                <div class="container-visual" id="container-visual">
+                    <div class="item" id="item1">
+                        <span>Item 1</span>
+                        <div class="measurement" id="measure1"></div>
+                    </div>
+                    <div class="item" id="item2">
+                        <span>Item 2</span>
+                        <div class="measurement" id="measure2"></div>
+                    </div>
+                    <div class="item" id="item3">
+                        <span>Item 3</span>
+                        <div class="measurement" id="measure3"></div>
+                    </div>
+                </div>
+                
+                <div class="visual-guides">
+                    <div class="guide gap-guide" id="gap-guide">
+                        <span>GAP</span>
+                    </div>
+                    <div class="guide margin-guide" id="margin-guide">
+                        <span>MARGIN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="code-comparison">
+            <div class="code-block">
+                <h3>🔧 Código CSS Atual</h3>
+                <pre id="code-display"></pre>
+            </div>
+            
+            <div class="comparison-table">
+                <h3>📊 Comparação Direta</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Característica</th>
+                            <th>Gap</th>
+                            <th>Margin</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Onde aplica</td>
+                            <td>No container</td>
+                            <td>Nos itens</td>
+                        </tr>
+                        <tr>
+                            <td>Espaço externo</td>
+                            <td>❌ Não controla</td>
+                            <td>✅ Controla</td>
+                        </tr>
+                        <tr>
+                            <td>Colapso</td>
+                            <td>❌ Não colapsa</td>
+                            <td>✅ Pode colapsar</td>
+                        </tr>
+                        <tr>
+                            <td>Layouts</td>
+                            <td>Flex e Grid</td>
+                            <td>Qualquer elemento</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="use-cases">
+            <h3>🎯 Quando Usar Cada Um</h3>
+            <div class="cases-grid">
+                <div class="use-case">
+                    <h4>Use GAP quando:</h4>
+                    <ul>
+                        <li>✅ Espaçamento consistente entre todos os itens</li>
+                        <li>✅ Trabalhando com Flexbox ou Grid</li>
+                        <li>✅ Quer simplicidade no código</li>
+                        <li>✅ Não precisa de espaçamento externo</li>
+                    </ul>
+                </div>
+                <div class="use-case">
+                    <h4>Use MARGIN quando:</h4>
+                    <ul>
+                        <li>✅ Espaçamento individual por elemento</li>
+                        <li>✅ Precisa de espaço externo do container</li>
+                        <li>✅ Trabalhando com elementos não-flex/grid</li>
+                        <li>✅ Espaçamentos assimétricos (ex: margin-top diferente)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
